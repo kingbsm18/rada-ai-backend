@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: rada-ai-backend
+    env: python
+    region: frankfurt  # or nearest (oregon, frankfurt, singapore, etc.)
+    buildCommand: |
+      pip install -r backend/requirements.txt
+    startCommand: |
+      uvicorn backend.api:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+    healthCheckPath: /health

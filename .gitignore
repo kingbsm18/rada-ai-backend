@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Models (ONLY if using Git LFS - skip if small file)
+# *.pt
